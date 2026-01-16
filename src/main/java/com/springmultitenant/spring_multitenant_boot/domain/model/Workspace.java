@@ -140,7 +140,6 @@ public class Workspace {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", rut='" + rut + '\'' +
-                ", status=" + status +
                 '}';
     }
 }

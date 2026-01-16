@@ -118,7 +118,6 @@ public class UserVerification {
     public String toString() {
         return "UserVerification{" +
                 "id=" + id +
-                ", user=" + user +
                 ", expiresAt=" + expiresAt +
                 ", confirmed=" + isConfirmed() +
                 '}';

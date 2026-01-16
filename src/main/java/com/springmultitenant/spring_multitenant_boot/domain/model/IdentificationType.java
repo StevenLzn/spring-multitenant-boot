@@ -30,9 +30,8 @@ public class IdentificationType {
     @Column(nullable = false, length = 30)
     private String name;
 
-    @NotNull(message = "La descripción no puede ser nula")
     @Size(max = 100, message = "La descripción no debe exceder los 100 caracteres")
-    @Column(nullable = false, length = 100)
+    @Column(length = 100)
     private String description;
 
     @NotNull(message = "El tamaño máximo no puede ser nulo")

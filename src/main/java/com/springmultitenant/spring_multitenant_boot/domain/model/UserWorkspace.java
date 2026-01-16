@@ -62,10 +62,6 @@ public class UserWorkspace {
 
     public void setUser(User user) {
         this.user = user;
-        if (this.id == null) {
-            this.id = new UserWorkspaceId();
-        }
-        this.id.setUserId(user.getId());
     }
 
     public Workspace getWorkspace() {
@@ -74,11 +70,6 @@ public class UserWorkspace {
 
     public void setWorkspace(Workspace workspace) {
         this.workspace = workspace;
-        if (this.id == null) {
-            this.id = new UserWorkspaceId();
-        }
-
-        this.id.setWorkspaceId(workspace.getId());
     }
 
     public UserWorkspaceRole getRole() {
@@ -110,19 +101,26 @@ public class UserWorkspace {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         UserWorkspace that = (UserWorkspace) o;
-        return Objects.equals(user, that.user) && Objects.equals(workspace, that.workspace);
+        return Objects.equals(
+                user != null ? user.getId() : null,
+                that.user != null ? that.user.getId() : null
+        ) && Objects.equals(
+                workspace != null ? workspace.getId() : null,
+                that.workspace != null ? that.workspace.getId() : null
+        );
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(user, workspace);
+        return Objects.hash(
+                user != null ? user.getId() : null,
+                workspace != null ? workspace.getId() : null
+        );
     }
 
     @Override
     public String toString() {
         return "UserWorkspace{" +
-                "user=" + user +
-                ", workspace=" + workspace +
                 ", role='" + role + '\'' +
                 ", assignedAt=" + assignedAt +
                 '}';
