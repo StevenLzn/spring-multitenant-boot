@@ -12,3 +12,22 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics # Se exponen estos endpoints
+      base-path: /actuator           # Path base del actuator
+  endpoint:
+    health:
+      show-details: always           # Muestra todos los detalles(solo para dev)
+      show-components: always        # Muestra componentes individuales(solo para dev)
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true                  # Verifica conexión a la BD automáticamente
+    diskspace:
+      enabled: true                  # Verifica espacio en disco
+    defaults:
+      enabled: true                  # Habilita health checks por defecto
