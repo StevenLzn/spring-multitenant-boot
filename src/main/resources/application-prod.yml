@@ -1,0 +1,53 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://<URLPROD>:5432/spring_multitenant_prod
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+      connection-timeout: 60000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics      # Se exponen estos endpoints
+      base-path: /actuator           # Path base del actuator
+  endpoint:
+    health:
+      show-details: when-authorized     # Muestra todos los detalles cuando el usuario está autenticado
+      show-components: when-authorized  # Muestra componentes individuales cuando el usuario está autenticado
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true                  # Verifica conexión a la BD automáticamente
+    diskspace:
+      enabled: true                  # Verifica espacio en disco
+    defaults:
+      enabled: true                  # Habilita health checks por defecto
+logging:
+  structured:
+    format:
+      console: ecs
+    file:
+      name: /var/log/app/spring-multitenant.json
+  level:
+    root: WARN
+    com.springmultitenant: INFO
+    org.springframework: WARN
+    org.hibernate: WARN

@@ -1,0 +1,43 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://<URLTEST>:5432/spring_multitenant_test
+    username: admin
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health              # Se exponen estos endpoints
+  endpoint:
+    health:
+      show-details: always           # Muestra todos los detalles(solo para dev)
+      show-components: always        # Muestra componentes individuales(solo para dev)
+      probes:
+        enabled: false
+  health:
+    db:
+      enabled: true                  # Verifica conexión a la BD automáticamente
+    diskspace:
+      enabled: false                  # Verifica espacio en disco
+    defaults:
+      enabled: true                  # Habilita health checks por defecto
+logging:
+  structured:
+    format:
+      console: ecs
+  level:
+    root: WARN
+    com.springmultitenant: INFO
