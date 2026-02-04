@@ -38,6 +38,9 @@ public class ProductCategory {
     @Column(length = 300)
     private String description;
 
+    @Column(name = "is_active")
+    private boolean isActive;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false, nullable = false)
     private LocalDateTime createdAt;
@@ -53,6 +56,7 @@ public class ProductCategory {
         this.workspace = workspace;
         this.name = name;
         this.description = description;
+        this.isActive = true;
     }
 
     public UUID getId() {
@@ -79,6 +83,10 @@ public class ProductCategory {
         return description;
     }
 
+    public boolean isActive() {
+        return isActive;
+    }
+
     public void setDescription(String description) {
         this.description = description;
     }
@@ -89,6 +97,14 @@ public class ProductCategory {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public void activate() {
+        this.isActive = true;
+    }
+
+    public void deactivate() {
+        this.isActive = false;
     }
 
     @Override
